@@ -1,7 +1,6 @@
 require('dotenv').config();
 const express = require('express');
 const path = require('path');
-const Anthropic = require('@anthropic-ai/sdk');
 const Database = require('better-sqlite3');
 
 const app = express();
@@ -11,8 +10,10 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Init Anthropic
-const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+// DeepSeek config
+const DEEPSEEK_API_KEY = process.env.DEEPSEEK_API_KEY;
+const DEEPSEEK_MODEL = process.env.DEEPSEEK_MODEL || 'deepseek-chat';
+const DEEPSEEK_BASE_URL = process.env.DEEPSEEK_BASE_URL || 'https://api.deepseek.com/v1';
 
 // Init SQLite
 const db = new Database(path.join(__dirname, 'data.db'));
@@ -218,13 +219,29 @@ RESPOND IN VALID JSON with this exact structure:
 }
 `;
 
-    const message = await anthropic.messages.create({
-      model: 'claude-sonnet-4-5',
-      max_tokens: 2048,
-      messages: [{ role: 'user', content: userPrompt }]
+    const response = await fetch(`${DEEPSEEK_BASE_URL}/chat/completions`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${DEEPSEEK_API_KEY}`
+      },
+      body: JSON.stringify({
+        model: DEEPSEEK_MODEL,
+        messages: [{ role: 'user', content: userPrompt }],
+        max_tokens: 4096,
+        temperature: 0.9
+      })
     });
 
-    const raw = message.content[0].text;
+    if (!response.ok) {
+      const errText = await response.text();
+      console.error('DeepSeek error:', errText);
+      return res.status(502).json({ error: 'AI generation failed', details: errText });
+    }
+
+    const data = await response.json();
+    const raw = data.choices?.[0]?.message?.content || '';
+
     // Extract JSON from response
     const jsonMatch = raw.match(/\{[\s\S]*\}/);
     if (!jsonMatch) {

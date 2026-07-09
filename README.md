@@ -20,7 +20,9 @@ This app is designed for **Coolify** on AWS Lightsail.
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `ANTHROPIC_API_KEY` | ✅ Yes | Anthropic API key (console.anthropic.com) |
+| `DEEPSEEK_API_KEY` | ✅ Yes | DeepSeek API key (platform.deepseek.com) |
+| `DEEPSEEK_MODEL` | ❌ No | Model name, defaults to `deepseek-chat` |
+| `DEEPSEEK_BASE_URL` | ❌ No | API base URL, defaults to `https://api.deepseek.com/v1` |
 | `YOUTUBE_API_KEY` | ❌ Optional | YouTube Data API v3 key for recent titles |
 | `PORT` | ❌ No | Defaults to `3000` |
 
@@ -45,6 +47,6 @@ npm start
 ## Tech Stack
 
 - **Backend**: Node.js, Express, SQLite (better-sqlite3)
-- **AI**: Anthropic Claude Sonnet
+- **AI**: DeepSeek V4 Pro
 - **Frontend**: Vanilla JS, CSS (no framework)
 - **Database**: SQLite (auto-created, no setup needed)
