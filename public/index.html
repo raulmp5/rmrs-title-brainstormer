@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Title Brain Stormer — RMRS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #1D2C4F;
+      --navy-light: #253660;
+      --navy-dark: #152038;
+      --gold: #CCAB6E;
+      --gold-light: #DFC08A;
+      --gold-dark: #B8924A;
+      --white: #FFFFFF;
+      --grey-100: #F4F5F7;
+      --grey-200: #E5E7EC;
+      --grey-400: #9BA3B2;
+      --grey-600: #6B7280;
+      --text: #F0F2F7;
+      --text-muted: #8A93A8;
+      --card-bg: rgba(255,255,255,0.04);
+      --card-border: rgba(204,171,110,0.15);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --transition: all 0.2s ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--navy-dark);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* ── Header ── */
+    .header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+      border-bottom: 1px solid var(--card-border);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .header-logo {
+      width: 44px;
+      height: 44px;
+      background: var(--gold);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--navy-dark);
+      letter-spacing: -0.5px;
+    }
+    .header-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+    }
+    .header-subtitle {
+      font-size: 11px;
+      color: var(--gold);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .header-badge {
+      background: rgba(204,171,110,0.12);
+      border: 1px solid var(--card-border);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* ── Layout ── */
+    .main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 32px 24px 80px;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 28px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .main { grid-template-columns: 1fr; }
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .card-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-title::before {
+      content: '';
+      display: block;
+      width: 3px;
+      height: 14px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    /* ── Input Area ── */
+    .input-area { grid-column: 1 / -1; }
+    .input-group {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    @media (max-width: 600px) {
+      .input-group { flex-direction: column; }
+    }
+    textarea {
+      flex: 1;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(204,171,110,0.2);
+      border-radius: var(--radius-sm);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      padding: 14px 16px;
+      resize: vertical;
+      min-height: 80px;
+      transition: var(--transition);
+      outline: none;
+    }
+    textarea:focus {
+      border-color: var(--gold);
+      background: rgba(255,255,255,0.08);
+      box-shadow: 0 0 0 3px rgba(204,171,110,0.1);
+    }
+    textarea::placeholder { color: var(--text-muted); }
+
+    .btn-generate {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: var(--navy-dark);
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 14px 28px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition);
+      letter-spacing: 0.3px;
+      min-width: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-generate:hover:not(:disabled) {
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(204,171,110,0.3);
+    }
+    .btn-generate:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* ── Profile select in input area ── */
+    .input-meta {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .input-meta label { font-size: 13px; color: var(--text-muted); }
+    select {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(204,171,110,0.2);
+      border-radius: 6px;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      padding: 6px 10px;
+      outline: none;
+      cursor: pointer;
+    }
+    select:focus { border-color: var(--gold); }
+    select option { background: var(--navy); }
+
+    /* ── Loading ── */
+    .loading {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      padding: 24px 0;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    .loading.active { display: flex; }
+    .spinner {
+      width: 22px;
+      height: 22px;
+      border: 2px solid rgba(204,171,110,0.2);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Results ── */
+    .results-section {
+      display: none;
+    }
+    .results-section.active { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    @media(max-width:860px){ .results-section.active { grid-template-columns: 1fr; } }
+
+    .results-group-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 28px 0 16px;
+    }
+    .results-group-header h2 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--white);
+    }
+    .results-group-header .count-badge {
+      background: rgba(204,171,110,0.15);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 2px 10px;
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .title-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 14px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .title-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--gold);
+      opacity: 0.5;
+    }
+    .title-card:hover {
+      border-color: rgba(204,171,110,0.35);
+      background: rgba(255,255,255,0.06);
+      transform: translateX(2px);
+    }
+    .title-card.cross-niche::before { background: #7B9CE8; }
+
+    .title-text {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.35;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+    .title-text:hover { color: var(--gold); }
+
+    .title-why {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .title-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid;
+    }
+    .badge-trigger {
+      background: rgba(204,171,110,0.1);
+      border-color: rgba(204,171,110,0.25);
+      color: var(--gold);
+    }
+    .badge-segment {
+      background: rgba(139,165,230,0.1);
+      border-color: rgba(139,165,230,0.25);
+      color: #8BA5E6;
+    }
+    .badge-framework {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(255,255,255,0.12);
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .badge-cross-type {
+      background: rgba(123,156,232,0.1);
+      border-color: rgba(123,156,232,0.25);
+      color: #7B9CE8;
+    }
+
+    .copy-btn {
+      margin-left: auto;
+      background: none;
+      border: 1px solid rgba(204,171,110,0.2);
+      border-radius: 6px;
+      color: var(--text-muted);
+      font-size: 11px;
+      padding: 4px 10px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: 'Inter', sans-serif;
+    }
+    .copy-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── Sidebar ── */
+    .sidebar { display: flex; flex-direction: column; gap: 20px; }
+
+    /* ── Channel Panel ── */
+    .channel-title-item {
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .channel-title-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .channel-title-item a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.45;
+      display: block;
+      transition: var(--transition);
+    }
+    .channel-title-item a:hover { color: var(--gold); }
+    .channel-title-date {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+    .refresh-btn {
+      background: none;
+      border: 1px solid rgba(204,171,110,0.2);
+      border-radius: 6px;
+      color: var(--gold);
+      font-size: 12px;
+      padding: 6px 14px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .refresh-btn:hover { background: rgba(204,171,110,0.08); }
+    .channel-loading { font-size: 13px; color: var(--text-muted); padding: 8px 0; }
+    .channel-error { font-size: 12px; color: #E87B7B; padding: 8px 0; }
+
+    /* ── Profiles ── */
+    .profile-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .profile-item:last-child { border-bottom: none; }
+    .profile-name { font-size: 13px; font-weight: 600; color: var(--white); }
+    .profile-type { font-size: 11px; color: var(--gold); margin-top: 2px; }
+    .profile-desc { font-size: 12px; color: var(--text-muted); margin-top: 4px; line-height: 1.4; }
+    .delete-btn {
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.2);
+      font-size: 16px;
+      cursor: pointer;
+      padding: 0 4px;
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+    .delete-btn:hover { color: #E87B7B; }
+
+    .add-profile-form { margin-top: 16px; }
+    .form-row { margin-bottom: 10px; }
+    .form-row input, .form-row select, .form-row textarea {
+      width: 100%;
+      min-height: auto;
+      padding: 9px 12px;
+      font-size: 13px;
+    }
+    .form-row textarea { min-height: 60px; }
+    .btn-small {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: var(--navy-dark);
+      border: none;
+      border-radius: 6px;
+      padding: 9px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: var(--transition);
+    }
+    .btn-small:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    /* ── No results ── */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+    }
+    .empty-state .icon { font-size: 36px; margin-bottom: 12px; opacity: 0.5; }
+    .empty-state p { font-size: 14px; line-height: 1.6; }
+
+    /* ── Toast ── */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      background: var(--navy-light);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-sm);
+      padding: 12px 20px;
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.3s ease;
+      z-index: 9999;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ── Divider ── */
+    hr { border: none; border-top: 1px solid rgba(255,255,255,0.06); margin: 8px 0; }
+
+    /* ── Animations ── */
+    .fade-in {
+      animation: fadeIn 0.4s ease forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .stagger:nth-child(1) { animation-delay: 0.05s; }
+    .stagger:nth-child(2) { animation-delay: 0.1s; }
+    .stagger:nth-child(3) { animation-delay: 0.15s; }
+    .stagger:nth-child(4) { animation-delay: 0.2s; }
+    .stagger:nth-child(5) { animation-delay: 0.25s; }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header class="header">
+  <div class="header-brand">
+    <div class="header-logo">TB</div>
+    <div>
+      <div class="header-title">Title Brain Stormer</div>
+      <div class="header-subtitle">Real Men Real Style — Expert Engine</div>
+    </div>
+  </div>
+  <div class="header-badge">Claude Sonnet 4 · RMRS Framework</div>
+</header>
+
+<!-- Main layout -->
+<main class="main">
+
+  <!-- Input Area (full width) -->
+  <section class="card input-area">
+    <div class="card-title">Generate Titles</div>
+    <div class="input-meta">
+      <label for="profile-select">Avatar context:</label>
+      <select id="profile-select">
+        <option value="">— Default RMRS Avatar —</option>
+      </select>
+    </div>
+    <div class="input-group">
+      <textarea id="idea-input" rows="3"
+        placeholder="Enter your video idea or working title… e.g. 'How to build a capsule wardrobe on a budget' or 'Men over 40 should stop wearing these shoes'"></textarea>
+      <button class="btn-generate" id="generate-btn" onclick="generateTitles()">
+        <span id="btn-text">✦ Generate</span>
+      </button>
+    </div>
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <span>Thinking like RMRS…</span>
+    </div>
+  </section>
+
+  <!-- Results (left column) -->
+  <div>
+    <div class="results-section" id="results">
+
+      <!-- Niche Optimized -->
+      <div class="results-column">
+        <div class="results-group-header">
+          <h2>Niche Optimized</h2>
+          <span class="count-badge">10 titles</span>
+        </div>
+        <div id="niche-results"></div>
+      </div>
+
+      <!-- Cross-Niche -->
+      <div class="results-column">
+        <div class="results-group-header">
+          <h2>Cross-Niche Adaptations</h2>
+          <span class="count-badge">10 titles</span>
+        </div>
+        <div id="cross-results"></div>
+      </div>
+
+    </div>
+
+    <!-- Empty state when no results yet -->
+    <div class="empty-state" id="empty-state">
+      <div class="icon">✦</div>
+      <p>Enter a video idea above and hit <strong>Generate</strong> to get 10 titles engineered for the RMRS audience.<br /><br />The AI uses the full RMRS framework — CCN, Hide the Vegetables, MrBeast simplicity, and more.</p>
+    </div>
+  </div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <!-- Channel Context Panel -->
+    <div class="card">
+      <div class="card-title">Recent RMRS Titles</div>
+      <button class="refresh-btn" onclick="loadChannelTitles(true)">↻ Refresh</button>
+      <div id="channel-panel"><p class="channel-loading">Loading…</p></div>
+    </div>
+
+    <!-- Saved Profiles -->
+    <div class="card">
+      <div class="card-title">Avatar Profiles</div>
+      <div id="profiles-list"></div>
+
+      <div class="add-profile-form">
+        <hr />
+        <div class="card-title" style="margin-top:16px;">Add Profile</div>
+        <div class="form-row">
+          <input type="text" id="p-name" placeholder="Profile name (e.g. Exec in Transition)" />
+        </div>
+        <div class="form-row">
+          <select id="p-type">
+            <option value="Core">Core Audience</option>
+            <option value="Casual">Casual Viewer</option>
+            <option value="New">New Viewer</option>
+            <option value="Custom">Custom</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <textarea id="p-desc" placeholder="Extra context for this avatar… (e.g. 'Recently divorced, 47, wants to date again, style budget ~$500/mo')"></textarea>
+        </div>
+        <button class="btn-small" onclick="saveProfile()">Save Profile</button>
+      </div>
+    </div>
+
+  </aside>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── Profiles ─────────────────────────────────────────────────────────────────
+async function loadProfiles() {
+  const res = await fetch('/api/profiles');
+  const profiles = await res.json();
+  const list = document.getElementById('profiles-list');
+  const sel = document.getElementById('profile-select');
+
+  // Update select
+  const current = sel.value;
+  while (sel.options.length > 1) sel.remove(1);
+  profiles.forEach(p => {
+    const opt = new Option(`${p.name} (${p.avatar_type})`, p.id);
+    opt.dataset.desc = p.description;
+    sel.add(opt);
+  });
+  if (current) sel.value = current;
+
+  if (!profiles.length) {
+    list.innerHTML = '<p style="font-size:13px;color:var(--text-muted);">No profiles yet.</p>';
+    return;
+  }
+  list.innerHTML = profiles.map(p => `
+    <div class="profile-item">
+      <div>
+        <div class="profile-name">${esc(p.name)}</div>
+        <div class="profile-type">${esc(p.avatar_type)}</div>
+        ${p.description ? `<div class="profile-desc">${esc(p.description)}</div>` : ''}
+      </div>
+      <button class="delete-btn" onclick="deleteProfile(${p.id})" title="Delete">✕</button>
+    </div>
+  `).join('');
+}
+
+async function saveProfile() {
+  const name = document.getElementById('p-name').value.trim();
+  const type = document.getElementById('p-type').value;
+  const desc = document.getElementById('p-desc').value.trim();
+  if (!name) { showToast('Enter a profile name'); return; }
+  await fetch('/api/profiles', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, avatar_type: type, description: desc })
+  });
+  document.getElementById('p-name').value = '';
+  document.getElementById('p-desc').value = '';
+  await loadProfiles();
+  showToast('Profile saved');
+}
+
+async function deleteProfile(id) {
+  await fetch(`/api/profiles/${id}`, { method: 'DELETE' });
+  await loadProfiles();
+  showToast('Profile deleted');
+}
+
+// ── Channel Titles ────────────────────────────────────────────────────────────
+async function loadChannelTitles(force = false) {
+  const panel = document.getElementById('channel-panel');
+  panel.innerHTML = '<p class="channel-loading">Loading…</p>';
+  try {
+    const res = await fetch('/api/channel-titles', { method: 'POST' });
+    const data = await res.json();
+    if (data.error) {
+      panel.innerHTML = `<p class="channel-error">⚠ ${esc(data.error)}</p><p class="channel-loading" style="margin-top:6px;">Add YOUTUBE_API_KEY to .env to enable this panel.</p>`;
+      return;
+    }
+    const cachedNote = data.cached ? '<p style="font-size:11px;color:var(--text-muted);margin-bottom:12px;">Cached — updated every 24h</p>' : '';
+    panel.innerHTML = cachedNote + data.titles.map(t => `
+      <div class="channel-title-item">
+        <a href="https://youtube.com/watch?v=${esc(t.videoId)}" target="_blank" rel="noopener">
+          ${esc(t.title)}
+        </a>
+        <div class="channel-title-date">${formatDate(t.publishedAt)}</div>
+      </div>
+    `).join('');
+  } catch (e) {
+    panel.innerHTML = `<p class="channel-error">Failed to load: ${esc(e.message)}</p>`;
+  }
+}
+
+// ── Generate ──────────────────────────────────────────────────────────────────
+async function generateTitles() {
+  const idea = document.getElementById('idea-input').value.trim();
+  if (!idea) { showToast('Enter a video idea first'); return; }
+
+  // Get profile context
+  const sel = document.getElementById('profile-select');
+  let profileContext = '';
+  if (sel.value) {
+    const opt = sel.options[sel.selectedIndex];
+    profileContext = `${opt.text}: ${opt.dataset.desc || ''}`;
+  }
+
+  // UI state
+  setLoading(true);
+  document.getElementById('results').classList.remove('active');
+  document.getElementById('empty-state').style.display = 'none';
+
+  try {
+    const res = await fetch('/api/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ idea, profileContext })
+    });
+    const data = await res.json();
+    if (data.error) { showToast('Error: ' + data.error); return; }
+    renderResults(data);
+  } catch (e) {
+    showToast('Request failed: ' + e.message);
+    document.getElementById('empty-state').style.display = 'block';
+  } finally {
+    setLoading(false);
+  }
+}
+
+function renderResults(data) {
+  renderTitleGroup(document.getElementById('niche-results'), data.niche || [], false);
+  renderTitleGroup(document.getElementById('cross-results'), data.crossNiche || [], true);
+  document.getElementById('results').classList.add('active');
+  document.getElementById('empty-state').style.display = 'none';
+  document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function renderTitleGroup(container, titles, isCross) {
+  container.innerHTML = titles.map((t, i) => `
+    <div class="title-card ${isCross ? 'cross-niche' : ''} fade-in stagger" style="animation-delay:${i * 0.07}s">
+      <div class="title-text" onclick="copyText('${escapeSQ(t.title)}')" title="Click to copy">${esc(t.title)}</div>
+      <div class="title-why">${esc(t.why)}</div>
+      <div class="title-meta">
+        ${t.trigger ? `<span class="badge badge-trigger">⚡ ${esc(t.trigger)}</span>` : ''}
+        ${t.segment ? `<span class="badge badge-segment">👤 ${esc(t.segment)}</span>` : ''}
+        ${t.framework ? `<span class="badge badge-framework">${esc(t.framework)}</span>` : ''}
+        ${t.crossNicheType ? `<span class="badge badge-cross-type">↗ ${esc(t.crossNicheType)}</span>` : ''}
+        <button class="copy-btn" onclick="copyText('${escapeSQ(t.title)}')">Copy</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+function setLoading(on) {
+  document.getElementById('loading').classList.toggle('active', on);
+  const btn = document.getElementById('generate-btn');
+  btn.disabled = on;
+  document.getElementById('btn-text').textContent = on ? 'Thinking…' : '✦ Generate';
+}
+
+function copyText(text) {
+  navigator.clipboard.writeText(text).then(() => showToast('Copied!'));
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function esc(str) {
+  if (!str) return '';
+  return String(str)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function escapeSQ(str) {
+  return String(str || '').replace(/\\/g,'\\\\').replace(/'/g,"\\'");
+}
+function formatDate(iso) {
+  if (!iso) return '';
+  try { return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
+  catch { return iso; }
+}
+
+// ── Enter key submit ──────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  loadProfiles();
+  loadChannelTitles();
+  document.getElementById('idea-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) generateTitles();
+  });
+});
+</script>
+</body>
+</html>
